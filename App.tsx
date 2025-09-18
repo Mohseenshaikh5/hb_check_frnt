@@ -4,25 +4,25 @@
  *
  * @format
  */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { Provider as PaperProvider } from 'react-native-paper';
+import NavigationPages from './src/pages/routing/navegetingPages';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [email, setEmail] = useState("");
+  console.log("email>>", email)
+
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
+
+    <SafeAreaProvider>
+      <PaperProvider>
+        <NavigationPages />
+      </PaperProvider>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
